@@ -6,13 +6,16 @@
 
 ## Agent workflow
 
-AI agents should use installed package skills through the shared gateway. IDE
-users may continue to use the MCP endpoint.
+AI agents can use `dccmcp` for discovery and calls; the default local
+profile may call an instance directly, while gateway routing is available.
+IDE users may use the MCP endpoint. Prefer typed skills and tools over raw scripts.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for shell-capable agents.
+The `dcc-mcp-cli` executable remains a compatibility alias. If `dccmcp` is
+missing, even when an older `dcc-mcp-cli` exists, ask the user before
+installing the latest official release:
 
 ```bash
 # Linux/macOS
@@ -25,27 +28,28 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update` checks, downloads, and stages the latest CLI for the next launch. It
 does not update a running `dcc-mcp-server`; update that server in its own
 environment.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type <host>
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type <host>
+# Follow the returned next_step before calling the selected tool.
+dccmcp call <tool-slug> --json '{"key":"value"}'
 ```
 
-If the package skill is not active, call
-`dcc-mcp-cli load-skill <skill-name> --dcc-type <host>`. After the task,
-query `dcc-mcp-cli stats --range 24h --session-id <task-id>` and pass only
-bounded evidence to the `review_skill_improvement` prompt from
-`dcc-mcp-skills-creator`.
+`dcc-types` reports release-catalog support; `list` reports live sessions. If a
+search returns a `next_step`, follow it to load a skill, describe the tool, or call it as directed. For post-task improvement,
+route task calls with `--require-gateway --agent-session-id <task-id>`, then
+query `dccmcp stats --range 24h --session-id <task-id>`. Direct local MCP
+calls are not included in gateway statistics. Pass the bounded evidence to
+the `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 
 
 ![Workflow showcase](docs/images/dcc-asset-smithsonian3d-showcase.webp)
@@ -56,8 +60,8 @@ and Smithsonian 3D API document endpoint.
 ## Install
 
 ```bash
-dcc-mcp-cli marketplace add dcc-mcp/dcc-asset-smithsonian3d
-dcc-mcp-cli marketplace install dcc-asset-smithsonian3d
+dccmcp marketplace add dcc-mcp/dcc-asset-smithsonian3d
+dccmcp marketplace install dcc-asset-smithsonian3d
 ```
 
 ## License And Usage
@@ -66,8 +70,11 @@ Smithsonian Open Access assets are published under CC0. The Smithsonian Open
 Access FAQ says CC0 items are dedicated into the public domain and may be used
 for any purpose without further permission.
 
-This skill returns `license_name` and `license_url` in results. Keep that
-metadata with downloaded files.
+This skill returns `license_name` and `license_url` in results. The download
+tool accepts arbitrary HTTP(S) URLs and attaches the same Smithsonian CC0
+metadata without verifying the source or its license. Use verified
+Smithsonian Open Access sources, independently check the item’s terms, and
+keep verified metadata with downloaded files.
 
 ## Tools
 
