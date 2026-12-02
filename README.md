@@ -73,8 +73,10 @@ for any purpose without further permission.
 This skill returns `license_name` and `license_url` in results. The download
 tool accepts arbitrary HTTP(S) URLs and attaches the same Smithsonian CC0
 metadata without verifying the source or its license. Use verified
-Smithsonian Open Access sources, independently check the item’s terms, and
-keep verified metadata with downloaded files.
+Smithsonian Open Access sources and independently check the item’s terms. The
+document-listing tool also attaches that metadata without checking whether an
+individual document is an Open Access item. Keep verified metadata with
+downloaded files.
 
 ## Tools
 
