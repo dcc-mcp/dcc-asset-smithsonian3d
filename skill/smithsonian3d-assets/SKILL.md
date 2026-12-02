@@ -29,3 +29,8 @@ search, Voyager document derivative listing, and direct downloads.
 and CC0 attribution. Pass that descriptor to a DCC adapter import skill; this source skill does
 not modify a DCC scene.
 
+
+Search filters only the first S3 listing of up to 1,000 keys. Verify each
+source and item license independently before using a descriptor: downloads
+accept arbitrary HTTP(S) URLs, and download and document results attach CC0
+metadata without validating the source or item-level Open Access status.

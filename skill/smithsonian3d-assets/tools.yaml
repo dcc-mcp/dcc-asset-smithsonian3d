@@ -1,6 +1,6 @@
 tools:
   - name: search_smithsonian3d_files
-    description: Search Smithsonian Open Access 3D S3 keys by substring.
+    description: Search the first S3 listing of up to 1000 Smithsonian 3D keys by substring.
     source_file: scripts/search_smithsonian3d_files.py
     execution: sync
     affinity: any
@@ -30,7 +30,7 @@ tools:
       type: object
 
   - name: list_smithsonian3d_document
-    description: List downloadable model derivatives for a Smithsonian 3D document ID.
+    description: List model derivatives for a document ID; verify each item license independently.
     source_file: scripts/list_smithsonian3d_document.py
     execution: sync
     affinity: any
@@ -51,7 +51,7 @@ tools:
       type: object
 
   - name: download_smithsonian3d_file
-    description: Download one Smithsonian file and return a validated AssetDescriptor with CC0 attribution.
+    description: Download a URL or S3 key; verify source and item license before using the descriptor.
     source_file: scripts/download_smithsonian3d_file.py
     execution: sync
     affinity: any
