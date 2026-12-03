@@ -32,9 +32,12 @@ dccmcp update check
 dccmcp update
 ```
 
-`update` checks, downloads, and stages the latest CLI for the next launch. It
-does not update a running `dcc-mcp-server`; update that server in its own
-environment.
+`update` checks, downloads, and stages the latest CLI. In CLI v0.23.3, a later
+ordinary command such as `dccmcp list` can apply it during startup. Help, version,
+`update inspect`, `update discover`, and `doctor` do not apply it;
+`--no-update-maintenance` also skips automatic application. Run the update from
+the executable you intend to update. It does not update a running
+`dcc-mcp-server`; update that server in its own environment.
 
 ```bash
 dccmcp dcc-types
@@ -77,6 +80,12 @@ Smithsonian Open Access sources and independently check the item’s terms. The
 document-listing tool also attaches that metadata without checking whether an
 individual document is an Open Access item. Keep verified metadata with
 downloaded files.
+
+Search filters only the first S3 listing of up to 1,000 keys, and the result
+limit can further restrict matches. Downloads write to the URL basename and
+replace an existing same-name file without prompting; use an empty output
+directory. The current download schema marks the operation non-destructive
+despite this behavior.
 
 ## Tools
 
